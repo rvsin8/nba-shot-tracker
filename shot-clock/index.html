@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Shot Clock | Timestamp Audit</title>
+<link rel="stylesheet" href="./score.css">
+<header class="mast">
+  <a class="skip" href="#inputs">Skip to inputs</a>
+  <div class="brand"><span aria-hidden="true" class="ball"></span> NBA SHOT TRACKER / REVIEW TOOLS</div>
+  <h1>Shot Clock<span>.</span></h1>
+  <p>Line up detection times with hand-marked shots. See what the tracker missed before giving it credit.</p>
+</header>
+<main>
+  <section aria-labelledby="ledger-title" class="deck">
+    <header class="deckhead"><h2 id="ledger-title">Two-lane event tape</h2><p id="provenance">Synthetic fixture · no footage</p></header>
+    <p id="summary" role="status"></p>
+    <svg id="tape" viewBox="0 0 800 205" aria-hidden="true"></svg>
+    <div class="legend"><span><b class="key ref"></b> Reference</span><span><b class="key det"></b> Detection</span><span><b class="key link"></b> Paired</span></div>
+  </section>
+  <div class="review">
+    <section id="inputs" aria-labelledby="input-title">
+      <h2 id="input-title">Set the clock</h2>
+      <p id="input-help">Use whole milliseconds from the same clip origin. Blank means no events in that lane.</p>
+      <form id="form">
+        <label for="reference">Reference times</label>
+        <textarea id="reference" aria-describedby="input-help" rows="2" maxlength="3600">850, 1280, 4720, 6680, 9610</textarea>
+        <label for="detection">Detection times</label>
+        <textarea id="detection" aria-describedby="input-help" rows="2" maxlength="3600">1020, 2050, 4590, 4910, 6710, 9460</textarea>
+        <label for="tolerance">Pairing window <output id="window-label" for="tolerance">200 ms</output></label>
+        <input id="tolerance" name="tolerance" type="range" min="0" max="1000" value="200" step="10">
+        <p id="error" role="alert"></p>
+        <div class="actions"><button type="submit">Apply times</button><button type="reset">Reset fixture</button></div>
+      </form>
+    </section>
+    <section aria-labelledby="record-title">
+      <h2 id="record-title">Call sheet</h2>
+      <p>Positive offsets mean the detection came late.</p>
+      <table aria-label="Timestamp pairing and unmatched events, in clock order">
+        <thead><tr><th scope="col">Call</th><th scope="col">Reference</th><th scope="col">Detection</th><th scope="col">Offset</th></tr></thead>
+        <tbody id="records"></tbody>
+      </table>
+    </section>
+  </div>
+  <aside><strong>What this checks:</strong> one-to-one timestamp alignment inside a symmetric window. It does not judge made shots, player ownership, or model accuracy. Data stays in this browser tab.</aside>
+</main>
+<script type="module" src="./review.mjs"></script>
+</html>

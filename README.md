@@ -4,6 +4,10 @@ I built this prototype to turn a basketball clip into something easier to review
 
 ![Illustrated pipeline from a basketball clip, through detection and rules, to annotated video and CSV](docs/shot-tracker-pipeline.svg)
 
+## Inspect timestamp pairings
+
+[Shot Clock](shot-clock/) is a small in-browser audit for comparing hand-marked and detected event times. Start with the synthetic fixture, then enter your own times to see paired, missed and extra events. It is separate from the tracker and does not validate make/miss accuracy.
+
 ## Try it with your own footage
 
 Use a short clip you have permission to process. This repo does not include game footage, annotations, or model weights. The scripts use the pretrained Ultralytics checkpoint `yolov8m.pt`, which may download on first run.
