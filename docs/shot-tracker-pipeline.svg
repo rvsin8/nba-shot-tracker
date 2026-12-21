@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 410" role="img" aria-labelledby="t d">
+<title id="t">NBA Shot Tracker pipeline</title>
+<desc id="d">An illustrative pipeline showing a basketball clip, detections, and annotated video plus trajectory CSV. Not measured footage.</desc>
+<rect width="1000" height="410" rx="28" fill="#111827"/>
+<text x="44" y="61" fill="#f3f4f6" font-size="33" font-weight="700" font-family="sans-serif">From a clip to a shot estimate</text>
+<text x="44" y="93" fill="#cbd5e1" font-size="17" font-family="sans-serif">NBA Shot Tracker · pipeline illustration, not footage or evaluation data</text>
+<g font-family="sans-serif">
+<rect x="44" y="125" width="276" height="226" rx="18" fill="#203047"/>
+<rect x="362" y="125" width="276" height="226" rx="18" fill="#203047"/>
+<rect x="680" y="125" width="276" height="226" rx="18" fill="#203047"/>
+<path d="M330 238h21m-7-7 7 7-7 7M648 238h21m-7-7 7 7-7 7" stroke="#fbbf24" stroke-width="3" fill="none"/>
+<g fill="#fff" font-size="23" font-weight="700">
+<text x="67" y="174">01 · Video</text><text x="385" y="174">02 · Track &amp; score</text><text x="703" y="174">03 · Review</text>
+</g>
+<g fill="#dbeafe" font-size="17">
+<text x="67" y="211">Input: a clip you can use.</text><text x="385" y="211">YOLO: players and ball.</text><text x="703" y="211">Annotated video.</text>
+<text x="67" y="238">Optional manual hoop region.</text><text x="385" y="238">OpenCV: hoop, path and rules.</text><text x="703" y="238">Optional trajectory CSV.</text>
+</g>
+<path d="M95 314q49-82 108-21" stroke="#fbbf24" stroke-width="4" fill="none" stroke-dasharray="7 6"/>
+<circle cx="149" cy="269" r="10" fill="#f97316"/>
+<rect x="412" y="257" width="41" height="64" rx="3" fill="none" stroke="#7dd3fc" stroke-width="3"/><circle cx="501" cy="270" r="9" fill="#f97316"/><path d="M488 288q55-51 105 1" fill="none" stroke="#fbbf24" stroke-width="3"/>
+<path d="M728 304h198m-198-28h198m-198 14h198" stroke="#7dd3fc" stroke-width="2" opacity=".85"/>
+</g></svg>

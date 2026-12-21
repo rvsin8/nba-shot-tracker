@@ -1,56 +1,34 @@
-# 🏀 NBA Shot Tracker
+# NBA Shot Tracker
 
-A real-time computer vision system that tracks players and ball movement, detects shot attempts, visualizes ball trajectories, and generates automated basketball analytics from game footage.
+I built this prototype to turn a basketball clip into something easier to review: an overlay of who was near the ball, how the ball moved, and what the code thinks happened at the rim.
 
-Built using YOLOv8 and OpenCV.
+![Illustrated pipeline from a basketball clip, through detection and rules, to annotated video and CSV](docs/shot-tracker-pipeline.svg)
 
----
+## Try it with your own footage
 
-## 🚀 Features
+Use a short clip you have permission to process. This repo does not include game footage, annotations, or model weights. The scripts use the pretrained Ultralytics checkpoint `yolov8m.pt`, which may download on first run.
 
-- Player detection and tracking
-- Shooter identification
-- Ball detection and trajectory trail visualization
-- Shot event detection
-- Automatic make/miss inference
-- Real-time overlay annotations
-- Video output rendering with analytics overlay
+```sh
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install ultralytics opencv-python numpy
 
----
+python src/shooter_detect.py \
+  --video path/to/input.mp4 \
+  --out output/annotated.mp4 \
+  --csv output/trajectory.csv
+```
 
-## 🧠 How It Works
+Use `python src/shooter_detect.py --help` for the optional hoop-region setting. [`detect_player.py`](src/detect_player.py) is the simpler annotation entry point.
 
-1. **Object Detection**
-   - YOLOv8 detects players, ball, and rim.
-   - Persistent tracking IDs maintain player identity across frames.
+## What I implemented
 
-2. **Shooter Identification**
-   - Possession determined via ball proximity.
-   - Shooter highlighted in red.
+- Use YOLO tracking for players and detections for the ball. Estimate the rim separately using color and geometry in OpenCV, with an optional manual region.
+- Smooth the ball trajectory, estimate possession from proximity, and use motion and rim-crossing rules to infer shot events. These are heuristic estimates, not ground truth.
+- Render the evidence on the clip, with an optional trajectory CSV for inspection.
 
-3. **Ball Tracking**
-   - Ball center tracked frame-to-frame.
-   - Motion smoothing and prediction when temporarily lost.
-   - Pink trajectory trail visualizes shot arc.
+## What I would check next
 
-4. **Shot Detection**
-   - Ball speed + vertical motion used to determine shot attempt.
-   - Rim crossing logic used for make/miss classification.
+The shot trigger uses frame-to-frame pixel displacement, so the same physical movement can behave differently at different frame rates. Occlusion, broadcast cuts and a misdetected hoop are also failure modes. There is no labeled game-footage accuracy or throughput benchmark in this repo; I’m not claiming validated make/miss accuracy or real-time speed.
 
----
-
-## 🛠 Tech Stack
-
-- Python 3.11
-- YOLOv8 (Ultralytics)
-- OpenCV
-- NumPy
-
----
-
-## 📦 Installation
-
-```bash
-python3.11 -m venv venv
-source venv/bin/activate
-pip install ultralytics opencv-python numpy
+[FAILURELOOP](https://github.com/rvsin8/failureloop) is my separate workbench for reviewing and replaying vision mistakes. The next step is to freeze labeled basketball clips there, including matched frame-rate cases, and compare a revised detector against this version on the same clips. That integration has not been implemented.
