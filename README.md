@@ -1,5 +1,7 @@
 # NBA Shot Tracker
 
+> **Current review:** [Shot Clock](https://github.com/rvsin8/nba-shot-tracker/tree/ux/shot-audit-dec21) — timestamp pairing audit with synthetic examples and brute-force test coverage; browser UI not verified. Review commit `5b9bc9a4`. This is a separate branch; the default source and any hosted release are not replaced.
+
 I built this prototype to turn a basketball clip into something easier to review: an overlay of who was near the ball, how the ball moved, and what the code thinks happened at the rim.
 
 ![Illustrated pipeline from a basketball clip, through detection and rules, to annotated video and CSV](docs/shot-tracker-pipeline.svg)
