@@ -21,7 +21,7 @@
   <div class="review">
     <section id="inputs" aria-labelledby="input-title">
       <h2 id="input-title">Set the clock</h2>
-      <p id="input-help">Use whole milliseconds from the same clip origin. Blank means no events in that lane.</p>
+      <p id="input-help">Use whole milliseconds from the same clip origin. Blank means no events in that lane. Apply times to update the tape and call sheet.</p>
       <form id="form">
         <label for="reference">Reference times</label>
         <textarea id="reference" aria-describedby="input-help" rows="2" maxlength="3600">850, 1280, 4720, 6680, 9610</textarea>
@@ -36,6 +36,7 @@
     <section aria-labelledby="record-title">
       <h2 id="record-title">Call sheet</h2>
       <p>Positive offsets mean the detection came late.</p>
+      <p id="draft-note" hidden>Showing the last applied times. Edits are not included yet.</p>
       <table aria-label="Timestamp pairing and unmatched events, in clock order">
         <thead><tr><th scope="col">Call</th><th scope="col">Reference</th><th scope="col">Detection</th><th scope="col">Offset</th></tr></thead>
         <tbody id="records"></tbody>

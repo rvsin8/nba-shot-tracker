@@ -3,7 +3,19 @@ const $ = id => document.getElementById(id);
 const form = $('form'), tolerance = $('tolerance');
 const fields = [$('detection'), $('reference')];
 const fixture = fields.map(field => field.defaultValue.trim());
+let appliedText = fixture;
 let active = fixture.map(parseTimes);
+const currentText = () => fields.map(field => field.value.trim());
+const hasDraft = () => currentText().some((value, i) => value !== appliedText[i]);
+
+function showSummary(audit) {
+  const draft = hasDraft();
+  $('draft-note').hidden = !draft;
+  const summary = (draft ? 'Last applied times (edits pending): ' : '') +
+    audit.pairs.length+' paired · '+audit.missed.length+' missed · '+audit.extra.length+' extra';
+  if ($('summary').textContent !== summary) $('summary').textContent = summary;
+}
+let displayedAudit;
 
 function mark(tag, attrs, value) {
   const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
@@ -34,7 +46,8 @@ function update() {
   const win = Number(tolerance.value);
   $('window-label').value = win + ' ms';
   const a = pairTimes(p, r, win);
-  $('summary').textContent = a.pairs.length+' paired · '+a.missed.length+' missed · '+a.extra.length+' extra';
+  displayedAudit = a;
+  showSummary(a);
   draw(p,r,a);
   const sheet = [...a.pairs.map(({p:i,r:j,offset})=>['Paired',r[j],p[i],(offset>0?'+':'')+offset+' ms']),
     ...a.missed.map(j=>['Missed',r[j],null,'—']), ...a.extra.map(i=>['Extra',null,p[i],'—'])]
@@ -53,6 +66,13 @@ function update() {
   }
   $('records').replaceChildren(...rows);
 }
+for (const field of fields) field.addEventListener('input', () => {
+  if (field.getAttribute('aria-invalid') === 'true') {
+    field.removeAttribute('aria-invalid');
+    $('error').textContent = '';
+  }
+  showSummary(displayedAudit);
+});
 tolerance.addEventListener('input', update);
 form.addEventListener('submit', event => {
   event.preventDefault();
@@ -63,11 +83,13 @@ form.addEventListener('submit', event => {
     catch (err) { field.setAttribute('aria-invalid', 'true'); $('error').textContent = err.message; field.focus(); return; }
   }
   active = parsed;
+  appliedText = currentText();
   $('error').textContent = '';
-  $('provenance').textContent = fields.every((field,i) => field.value.trim() === fixture[i]) ? 'Synthetic fixture · no footage' : 'User-entered timestamps · not verified';
+  $('provenance').textContent = appliedText.every((value,i) => value === fixture[i]) ? 'Synthetic fixture · no footage' : 'User-entered timestamps · not verified';
   update();
 });
 form.addEventListener('reset', () => queueMicrotask(() => {
+  appliedText = fixture;
   active = fixture.map(parseTimes);
   $('error').textContent = '';
   fields.forEach(field => field.removeAttribute('aria-invalid'));
