@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "checked_date": "2026-12-22",
+  "scope": "Alternative rights-reviewed source footage; original NBA Shot Tracker recording absent; no raw assets included, labels absent, no YOLO inference or accuracy validation.",
+  "sources": [
+    {
+      "title": "Kobe Bryant.ogv",
+      "source": "https://commons.wikimedia.org/wiki/File:Kobe_Bryant.ogv",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/8/83/Kobe_Bryant.ogv",
+      "creator": "randychiu",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "c94d8317735566678ad50e9d143ec156adcf4740c8d163b8571e6d50bb929d90",
+      "width": 640,
+      "height": 480,
+      "decoded_frames": 114,
+      "fps_nominal": "30000/1001",
+      "duration_s": 3.8038,
+      "clock_observations": {
+        "opencv_pts": 114,
+        "first_s": 0,
+        "last_s": 3.7704333333333335
+      },
+      "ffmpeg_xerror_decode": "pass"
+    },
+    {
+      "title": "Basketball Shot Types and Shot Success in Different Levels of Competitive Basketball (S2 Video)",
+      "source": "https://commons.wikimedia.org/wiki/File:Basketball-Shot-Types-and-Shot-Success-in-Different-Levels-of-Competitive-Basketball-pone.0128885.s002.ogv",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Basketball-Shot-Types-and-Shot-Success-in-Different-Levels-of-Competitive-Basketball-pone.0128885.s002.ogv",
+      "creator": "Erčulj F; Štrumbelj E",
+      "article": "https://doi.org/10.1371/journal.pone.0128885",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha1_source_matched": "a20b7e96855d3d64f466261f256f85f66b8854ad",
+      "sha256": "30da212804330dd587b72a16aa453cb105edbbe440b99dd19d2b6897f9008609",
+      "width": 1920,
+      "height": 1080,
+      "decoded_frames": 120,
+      "fps_nominal": "30000/1001",
+      "duration_s": 4.004,
+      "clock_observations": {
+        "opencv_pts": 120,
+        "first_s": 0,
+        "last_s": 3.9706333333333337
+      },
+      "ffmpeg_xerror_decode": "pass"
+    }
+  ]
+}
