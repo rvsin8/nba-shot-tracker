@@ -92,14 +92,22 @@ class BallMotion:
     def update(self, point, t):
         if not isfinite(t) or (self.last_time is not None and t <= self.last_time):
             raise ValueError("frame timestamps must be finite and increasing")
+        # Validate coordinates before consuming the timestamp, so a caller
+        # can retry a corrected observation at the same media time.
+        accepted = point is not None
+        if accepted:
+            try:
+                if len(point) != 2:
+                    raise ValueError("ball coordinates must be finite x/y pixels")
+                point = tuple(float(x) for x in point)
+            except (TypeError, ValueError, OverflowError) as exc:
+                raise ValueError("ball coordinates must be finite x/y pixels") from exc
+            if not all(isfinite(x) for x in point):
+                raise ValueError("ball coordinates must be finite x/y pixels")
         dt = None if self.last_time is None else t - self.last_time
         self.last_time = t
         prev = self.point
-        accepted = point is not None
         if accepted:
-            if len(point) != 2 or not all(isfinite(float(x)) for x in point):
-                raise ValueError("ball coordinates must be finite x/y pixels")
-            point = tuple(float(x) for x in point)
             if prev is not None and hypot(point[0]-prev[0], point[1]-prev[1]) > JUMP_PX * max(1, dt * REFERENCE_FPS):
                 accepted = False
         predicted = False

@@ -80,6 +80,18 @@ class MotionTests(unittest.TestCase):
         self.assertTrue(flight_state(False,541))
         self.assertFalse(flight_state(True,299))
 
+    def test_invalid_coordinate_does_not_consume_timestamp(self):
+        for invalid in ((1,), (1, float("nan")), (1, "bad"), 5, (1, float("inf"))):
+            with self.subTest(invalid=invalid):
+                m, reference = BallMotion(), BallMotion()
+                for track in (m, reference):
+                    track.update((0, 0), 0)
+                    track.update((10, 0), 1/30)
+                with self.assertRaisesRegex(ValueError, "finite x/y"):
+                    m.update(invalid, 2/30)
+                self.assertEqual(m.update((20, 0), 2/30),
+                                 reference.update((20, 0), 2/30))
+
     def test_invalid_timestamp_rejected(self):
         m=BallMotion();m.update((1,2),0)
         with self.assertRaises(ValueError): m.update((2,3),0)
